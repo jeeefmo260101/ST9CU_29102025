@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul Pengelolaan ASN (Sesi 9)</title>
+    <!-- Load Tailwind CSS untuk styling utilitas -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons untuk gaya visual yang bersih -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Mengatur font agar terlihat lebih profesional dan modern */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* Latar belakang abu-abu muda */
+        }
+        /* Warna BPS yang khas */
+        .bps-blue-dark {
+            background-color: #004e92;
+        }
+        .bps-blue-light {
+            color: #007bff;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 25px rgba(0, 78, 146, 0.15); /* Shadow berbasis warna BPS */
+        }
+        .icon-box {
+            /* Gradien cerah baru (Teal ke Biru Muda) untuk menarik perhatian */
+            background: linear-gradient(135deg, #2dd4bf 0%, #3b82f6 100%); 
+            padding: 1rem;
+            border-radius: 9999px;
+            display: inline-flex;
+            align-items: center; 
+            justify-content: center; 
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.5);
+            width: 4rem;
+            height: 4rem;
+        }
+        /* Responsive padding untuk konten */
+        .content-section {
+            padding: 1.5rem;
+        }
+        @media (min-width: 768px) {
+            .content-section {
+                padding: 2.5rem;
+            }
+        }
+        /* Gaya baru untuk poin-poin penting */
+        .key-point {
+            background-color: #ffffff;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .key-point:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+        .alert-info {
+            background-color: #eff6ff; /* Biru muda sangat pucat */
+            color: #1e40af; /* Biru gelap */
+            border-left: 4px solid #3b82f6; /* Biru cerah */
+            padding: 1rem;
+            border-radius: 0.5rem;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center p-4 md:p-8">
+
+    <!-- Kontainer Utama Presentasi (Selalu Responsif dan Terpusat) -->
+    <div class="w-full max-w-4xl bg-white rounded-xl card-shadow overflow-hidden mb-8">
+
+        <!-- Header: Warna BPS dan Judul -->
+        <header class="bps-blue-dark text-white p-6 md:p-8 rounded-t-xl">
+            <h1 class="text-3xl md:text-4xl font-extrabold mb-1">
+                ⏳ Modul Pengelolaan ASN
+            </h1>
+            <p class="text-lg font-light opacity-90">
+                Fokus Tugas Belajar & Masa Kerja Minimal | BPS Provinsi Sumatera Utara
+            </p>
+        </header>
+
+        <!-- Bagian Konten 1: Tugas Belajar & Status Jabatan (Peraturan BPS No. 1/2025) -->
+        <section class="content-section border-b border-gray-100">
+            <div class="flex items-start mb-6">
+                <div class="icon-box mr-4 flex-shrink-0">
+                    <i data-lucide="briefcase-medical" class="w-8 h-8 text-white"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-800 mt-1">1. Status & Hak Tugas Belajar</h2>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Poin Kunci 1: Nama Jabatan saat Tugas Belajar > 6 bulan -->
+                <div class="key-point p-4 bg-teal-50 border-l-4 border-teal-500">
+                    <h3 class="text-xl font-semibold text-teal-700 flex items-center mb-1">
+                        <i data-lucide="user-x" class="w-5 h-5 mr-2"></i> Jabatan Saat Tugas Belajar
+                    </h3>
+                    <p class="text-gray-700 font-bold text-lg">
+                        PNS yang menjalani Tugas Belajar lebih dari 6 bulan: **Diberhentikan dari jabatan**.
+                    </p>
+                </div>
+
+                <!-- Poin Kunci 2: Hak Kenaikan Pangkat saat Tugas Belajar -->
+                <div class="key-point p-4 bg-green-50 border-l-4 border-green-500">
+                    <h3 class="text-xl font-semibold text-green-700 flex items-center mb-1">
+                        <i data-lucide="arrow-up-circle" class="w-5 h-5 mr-2"></i> Hak Kenaikan Pangkat
+                    </h3>
+                    <p class="text-gray-700">
+                        PNS yang sedang melaksanakan Tugas Belajar terkait kenaikan pangkat: **Dapat diberikan kenaikan pangkat reguler**.
+                    </p>
+                </div>
+
+                <!-- Poin Kunci 3: Jangka Waktu Tugas Belajar sebagai Masa Kerja -->
+                <div class="key-point p-4 bg-cyan-50 border-l-4 border-cyan-500">
+                    <h3 class="text-xl font-semibold text-cyan-700 flex items-center mb-1">
+                        <i data-lucide="clock" class="w-5 h-5 mr-2"></i> Perhitungan Jangka Waktu
+                    </h3>
+                    <p class="text-gray-700 font-bold text-lg">
+                        Jangka waktu Tugas Belajar diperhitungkan sebagai **Masa kerja PNS**.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Konten 2: Masa Kerja & Cuti Mendesak -->
+        <section class="content-section">
+            <div class="flex items-start mb-6">
+                <div class="icon-box mr-4 flex-shrink-0">
+                    <i data-lucide="calendar-check" class="w-8 h-8 text-white"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-800 mt-1">2. Ketentuan Masa Kerja & Cuti</h2>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Poin Kunci 4: Masa Kerja Minimal Sebelum Pensiun (TB Diberhentikan) -->
+                <div class="key-point p-4 bg-orange-50 border-l-4 border-orange-500">
+                    <h3 class="text-xl font-semibold text-orange-700 flex items-center mb-1">
+                        <i data-lucide="user-cog" class="w-5 h-5 mr-2"></i> Masa Kerja Minimal (TB Diberhentikan)
+                    </h3>
+                    <p class="text-gray-700">
+                        Untuk Tugas Belajar yang diberhentikan dari jabatan, sisa masa kerja minimal sebelum batas usia pensiun harus: **Paling sedikit 3 kali waktu normatif program studi**.
+                    </p>
+                </div>
+
+                <!-- Poin Kunci 5: Pemberi Izin Cuti Sementara Mendesak (Peraturan BKN No. 7/2021) -->
+                <div class="key-point p-4 bg-blue-50 border-l-4 border-blue-500">
+                    <h3 class="text-xl font-semibold text-blue-700 flex items-center mb-1">
+                        <i data-lucide="zap" class="w-5 h-5 mr-2"></i> Izin Cuti Mendesak Sementara
+                    </h3>
+                    <p class="text-gray-700 font-bold text-lg">
+                        Pemberian izin sementara untuk cuti dalam hal mendesak dapat diberikan oleh **Pejabat yang tertinggi di tempat PNS bekerja**.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Catatan Penting -->
+            <div class="mt-6 alert-info flex items-start">
+                <i data-lucide="info" class="w-6 h-6 mr-3 flex-shrink-0"></i>
+                <p class="text-sm">
+                    **Penting:** Perhatikan ketentuan minimal 3 kali waktu normatif studi sebelum pensiun untuk Tugas Belajar yang diberhentikan dari jabatan. Ingat, masa Tugas Belajar tetap dihitung sebagai masa kerja PNS.
+                </p>
+            </div>
+        </section>
+
+        <!-- Footer yang Diperbarui -->
+        <footer class="text-center p-4 border-t border-gray-200 text-sm text-gray-500 bg-gray-50 rounded-b-xl">
+            <p>Pahami Regulasi, Tingkatkan Kompetensi. &copy; 2025 Tim Pengembangan Kompetensi BPS Provinsi Sumatera Utara</p>
+        </footer>
+
+    </div>
+
+    <!-- Script untuk inisialisasi ikon Lucide -->
+    <script>
+        // Memastikan ikon Lucide dirender setelah DOM dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof lucide !== 'undefined' && lucide.createIcons) {
+                lucide.createIcons();
+            }
+        }
+        );
+    </script>
+</body>
+</html>
